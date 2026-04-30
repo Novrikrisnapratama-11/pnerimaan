@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+}
+
+.container_novri {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar_novri {
+    width: 250px;
+    background: linear-gradient(180deg, #1565c0, #0d47a1);
+    color: #fff;
+    padding: 30px 20px;
+}
+
+.sidebar_novri h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar_novri a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar_novri a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* CONTENT */
+.content_novri {
+    flex: 1;
+    padding: 30px;
+}
+
+/* HEADER */
+.header_novri {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.header_novri h3 {
+    color: #333;
+}
+
+/* CARD */
+.cards_novri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card_novri {
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.card_novri h4 {
+    color: #1565c0;
+}
+
+.card_novri p {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.btn_novri {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #1565c0;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.btn_logout_novri {
+    background: #d32f2f;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .sidebar_novri {
+        width: 200px;
+    }
+}
+
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form textarea {
+    resize: none;
+    height: 80px;
+}
+

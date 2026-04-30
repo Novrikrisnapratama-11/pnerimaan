@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Berkas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container_novri">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar_novri">
+        <h2>PPDB</h2>
+        <a href="/dashboard_siswa_novri">Dashboard</a>
+        <a href="/ppdb_siswa_novri">Form PPDB</a>
+        <a href="/upload_berkas_novri" class="active_novri">Upload Berkas</a>
+        <a href="#">Status</a>
+        <a href="/logout_novri">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content_novri">
+        <div class="header_novri">
+            <h3>Upload Berkas PPDB</h3>
+            <p>Silakan unggah berkas persyaratan</p>
+        </div>
+
+        <div class="cards_novri">
+            <div class="card_novri card_form_novri">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="alert_novri {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    <label>Jenis Berkas</label>
+                    <select name="jenis_berkas_novri" required>
+                        <option value="">-- Pilih Berkas --</option>
+                        <option value="ijazah">Ijazah</option>
+                        <option value="akta">Akta Kelahiran</option>
+                        <option value="kk">Kartu Keluarga</option>
+                        <option value="foto">Pas Foto</option>
+                        <option value="rapor">Rapor</option>
+                    </select>
+
+                    <label>File Berkas</label>
+                    <input type="file" name="file_berkas_novri" required>
+
+                    <button type="submit" class="btn_novri">
+                        Upload Berkas
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin PPDB</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0f1a;
+  --bg2: #111527;
+  --bg3: #161b30;
+  --surface: #1a2040;
+  --surface2: #202644;
+  --border: rgba(255,255,255,0.07);
+  --accent: #4f8ef7;
+  --accent2: #7c5ef7;
+  --accent3: #f75e8e;
+  --green: #22c55e;
+  --red: #ef4444;
+  --orange: #f59e0b;
+  --text: #e8ecf5;
+  --text2: #8892aa;
+  --text3: #565f7a;
+  --glow: rgba(79,142,247,0.15);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Syne', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Mesh background */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -20%;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba(79,142,247,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -30%;
+  right: -10%;
+  width: 50%;
+  height: 70%;
+  background: radial-gradient(ellipse, rgba(124,94,247,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+  height: 64px;
+  background: rgba(17,21,39,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nav-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  box-shadow: 0 0 18px rgba(79,142,247,0.4);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 6px 14px 6px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-user:hover { background: var(--surface2); border-color: rgba(255,255,255,0.12); }
+
+.nav-avatar {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav-logout {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: #f87171;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-logout:hover { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4); }
+
+/* ─── LAYOUT ─── */
+.layout {
+  display: flex;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 230px;
+  min-height: calc(100vh - 64px);
+  background: rgba(17,21,39,0.7);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  backdrop-filter: blur(12px);
+}
+
+.sidebar-section {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 12px 10px 6px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+
+.menu.active {
+  background: linear-gradient(135deg, rgba(79,142,247,0.18), rgba(124,94,247,0.12));
+  color: #93b8fc;
+  border: 1px solid rgba(79,142,247,0.2);
+}
+
+.menu.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  border-radius: 0 3px 3px 0;
+}
+
+.menu-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  background: rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+
+.menu.active .menu-icon {
+  background: rgba(79,142,247,0.15);
+}
+
+/* ─── MAIN ─── */
+.main {
+  flex: 1;
+  padding: 28px 32px;
+  overflow: hidden;
+}
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  animation: fadeUp 0.4s ease both;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text), rgba(232,236,245,0.7));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.badge-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.2);
+  color: #4ade80;
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-live::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+/* ─── CARDS ─── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.4s ease 0.1s both;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 0 16px 0 80px;
+  opacity: 0.08;
+}
+
+.card:nth-child(1)::before { background: var(--accent); }
+.card:nth-child(2)::before { background: var(--green); }
+.card:nth-child(3)::before { background: var(--red); }
+.card:nth-child(4)::before { background: var(--orange); }
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.card:nth-child(1) .card-icon { background: rgba(79,142,247,0.15); }
+.card:nth-child(2) .card-icon { background: rgba(34,197,94,0.15); }
+.card:nth-child(3) .card-icon { background: rgba(239,68,68,0.15); }
+.card:nth-child(4) .card-icon { background: rgba(245,158,11,0.15); }
+
+.card-val {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.card:nth-child(1) .card-val { color: var(--accent); }
+.card:nth-child(2) .card-val { color: var(--green); }
+.card:nth-child(3) .card-val { color: var(--red); }
+.card:nth-child(4) .card-val { color: var(--orange); }
+
+.card-label {
+  font-size: 12.5px;
+  color: var(--text2);
+  font-weight: 600;
+}
+
+/* ─── SECTION HEADER ─── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  animation: fadeUp 0.4s ease 0.2s both;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-count {
+  background: rgba(79,142,247,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(79,142,247,0.2);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  color: var(--text2);
+}
+
+/* ─── TABLE ─── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: fadeUp 0.4s ease 0.25s both;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  padding: 13px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  text-align: left;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,0.025); }
+
+td {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: white;
+}
+
+.student-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.student-nisn {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 1px;
+}
+
+.school-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text2);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* STATUS BADGES */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-lulus {
+  background: rgba(34,197,94,0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34,197,94,0.2);
+}
+.status-lulus::before { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
+
+.status-gagal {
+  background: rgba(239,68,68,0.12);
+  color: #f87171;
+  border: 1px solid rgba(239,68,68,0.2);
+}
+.status-gagal::before { background: #ef4444; }
+
+.status-pending {
+  background: rgba(245,158,11,0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245,158,11,0.2);
+}
+.status-pending::before { background: #f59e0b; animation: pulse 2s infinite; }
+
+/* AKSI BUTTONS */
+.action-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font);
+  transition: all 0.18s;
+  letter-spacing: 0.01em;
+}
+
+.btn-verif {
+  background: rgba(34,197,94,0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34,197,94,0.25);
+}
+.btn-verif:hover {
+  background: rgba(34,197,94,0.25);
+  border-color: rgba(34,197,94,0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34,197,94,0.2);
+}
+
+.btn-tolak {
+  background: rgba(239,68,68,0.12);
+  color: #f87171;
+  border: 1px solid rgba(239,68,68,0.2);
+}
+.btn-tolak:hover {
+  background: rgba(239,68,68,0.22);
+  border-color: rgba(239,68,68,0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239,68,68,0.2);
+}
+
+.verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 600;
+}
+
+/* EMPTY STATE */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text3);
+  gap: 12px;
+}
+.empty-icon { font-size: 42px; opacity: 0.4; }
+.empty-text { font-size: 14px; font-weight: 600; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-icon">🎓</div>
+    PPDB ADMIN
+  </div>
+  <div class="nav-right">
+    <div class="nav-user">
+      <div class="nav-avatar">A</div>
+      {{ nama }}
+    </div>
+    <a href="{{ url_for('logout') }}" class="nav-logout">↪ Logout</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">Navigasi</div>
+
+    <a href="#" class="menu active">
+      <div class="menu-icon">🏠</div>
+      Dashboard
+    </a>
+
+    <a href="{{ url_for('data_siswa') }}" class="menu">
+      <div class="menu-icon">👤</div>
+      Calon Siswa
+    </a>
+
+    <a href="{{ url_for('admin_verifikasi') }}" class="menu">
+      <div class="menu-icon">📄</div>
+      Verifikasi
+    </a>
+
+    <div class="sidebar-section" style="margin-top:8px;">Akademik</div>
+
+    <a href="{{ url_for('admin_data_kelulusan') }}" class="menu">
+      <div class="menu-icon">🎓</div>
+      Kelulusan
+    </a>
+
+    <a href="{{ url_for('admin_nilai_siswa') }}" class="menu">
+      <div class="menu-icon">📊</div>
+      Nilai Siswa
+    </a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">Statistik PPDB</div>
+        <div class="page-subtitle">Pantau seluruh data pendaftaran secara real-time</div>
+      </div>
+      <div class="badge-live">Live</div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <div class="card-val">{{ total_calon }}</div>
+        <div class="card-label">Total Calon Siswa</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <div class="card-val">{{ lulus }}</div>
+        <div class="card-label">Diterima</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">❌</div>
+        <div class="card-val">{{ tidak_lulus }}</div>
+        <div class="card-label">Tidak Lulus</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏳</div>
+        <div class="card-val">{{ pending }}</div>
+        <div class="card-label">Menunggu Verifikasi</div>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="section-head">
+      <div class="section-title">
+        Data Calon Siswa
+        <span class="section-count">{{ data_calon_siswa | length }} siswa</span>
+      </div>
+      <div class="search-box">🔍 Cari siswa...</div>
+    </div>
+
+    {% if data_calon_siswa %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama Siswa</th>
+            <th>Asal Sekolah</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for siswa in data_calon_siswa %}
+          <tr>
+            <td style="color:var(--text3); font-weight:600; font-size:12px;">{{ loop.index }}</td>
+
+            <td>
+              <div class="student-info">
+                <div class="student-avatar">{{ siswa.nama[0]|upper if siswa.nama else '?' }}</div>
+                <div>
+                  <div class="student-name">{{ siswa.nama or '-' }}</div>
+                  <div class="student-nisn">NISN: {{ siswa.nisn or '-' }}</div>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="school-tag">🏫 {{ siswa.asal_sekolah or '-' }}</span>
+            </td>
+
+            <td>
+              {% if siswa.status_verifikasi == 'diterima' %}
+                <span class="status status-lulus">Diterima</span>
+              {% elif siswa.status_verifikasi == 'ditolak' %}
+                <span class="status status-gagal">Ditolak</span>
+              {% else %}
+                <span class="status status-pending">Pending</span>
+              {% endif %}
+            </td>
+
+            <td>
+              <div class="action-wrap">
+                {% if siswa.status_verifikasi == 'pending' %}
+                <form action="{{ url_for('proses_verifikasi') }}" method="POST" style="display:inline;">
+                  <input type="hidden" name="id_siswa" value="{{ siswa.id_siswa }}">
+                  <input type="hidden" name="status" value="diterima">
+                  <button onclick="return confirm('Verifikasi siswa ini?')" class="btn btn-verif">
+                    ✓ Verif
+                  </button>
+                </form>
+                <form action="{{ url_for('proses_verifikasi') }}" method="POST" style="display:inline;">
+                  <input type="hidden" name="id_siswa" value="{{ siswa.id_siswa }}">
+                  <input type="hidden" name="status" value="ditolak">
+                  <button onclick="return confirm('Tolak siswa ini?')" class="btn btn-tolak">
+                    ✕ Tolak
+                  </button>
+                </form>
+                {% else %}
+                  <span class="verified-chip">✔ Sudah diproses</span>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+    <div class="table-wrap">
+      <div class="empty">
+        <div class="empty-icon">📭</div>
+        <div class="empty-text">Belum ada data calon siswa</div>
+        <div style="font-size:12px; color:var(--text3);">Data akan muncul setelah pendaftar mengisi formulir</div>
+      </div>
+    </div>
+    {% endif %}
+
+  </main>
+</div>
+
+</body>
+</html>

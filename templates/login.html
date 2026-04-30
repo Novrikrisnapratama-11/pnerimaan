@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login PPDB</title>
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Login PPDB</h2>
+        <p class="subtitle">Penerimaan Peserta Didik Baru</p>
+
+        <form action="/login_novri" method="post">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Masukkan username" required >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button class="btn-login">Login</button>
+        </form>
+
+        <p class="footer-text">
+            Belum punya akun? <a href="/daftar_novri">Daftar</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

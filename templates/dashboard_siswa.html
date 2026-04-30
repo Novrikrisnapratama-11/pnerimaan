@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Siswa - PPDB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-50:  #f0faf2;
+    --green-100: #d4f0da;
+    --green-600: #1e7e34;
+    --green-700: #175c26;
+    --green-800: #0f3d19;
+    --amber-50:  #fffbeb;
+    --amber-100: #fef3c7;
+    --amber-600: #d97706;
+    --blue-50:   #eff6ff;
+    --blue-100:  #dbeafe;
+    --blue-600:  #1d4ed8;
+    --red-50:    #fef2f2;
+    --red-100:   #fee2e2;
+    --red-600:   #dc2626;
+    --gray-50:   #f9fafb;
+    --gray-100:  #f3f4f6;
+    --gray-200:  #e5e7eb;
+    --gray-300:  #d1d5db;
+    --gray-400:  #9ca3af;
+    --gray-500:  #6b7280;
+    --gray-600:  #4b5563;
+    --gray-700:  #374151;
+    --gray-800:  #1f2937;
+    --gray-900:  #111827;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--font);
+    background: var(--gray-100);
+    color: var(--gray-800);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ─── NAVBAR ─────────────────────────────────────── */
+  .navbar {
+    background: var(--green-600);
+    color: white;
+    height: 58px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-brand-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.18);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-brand-icon svg { width: 18px; height: 18px; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.92;
+  }
+
+  .nav-avatar {
+    width: 30px;
+    height: 30px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .nav-logout {
+    color: rgba(255,255,255,0.85);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: var(--radius-sm);
+    transition: background 0.15s;
+  }
+
+  .nav-logout:hover { background: rgba(255,255,255,0.12); }
+
+  /* ─── LAYOUT ─────────────────────────────────────── */
+  .layout {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    min-height: calc(100vh - 58px);
+  }
+
+  /* ─── SIDEBAR ────────────────────────────────────── */
+  .sidebar {
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sidebar-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--gray-400);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 10px 5px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--gray-600);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .menu-item:hover {
+    background: var(--gray-100);
+    color: var(--gray-900);
+  }
+
+  .menu-item.active {
+    background: var(--green-50);
+    color: var(--green-600);
+  }
+
+  .menu-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .menu-item .menu-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    padding: 1px 7px;
+    border-radius: 99px;
+  }
+
+  .menu-item.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  /* ─── MAIN ───────────────────────────────────────── */
+  .main {
+    padding: 28px 28px 40px;
+    overflow: auto;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.02em;
+  }
+
+  .page-header p {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-top: 3px;
+  }
+
+  /* ─── STAT CARDS ─────────────────────────────────── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon svg { width: 19px; height: 19px; }
+  .card-icon.green  { background: var(--green-50);  color: var(--green-600); }
+  .card-icon.amber  { background: var(--amber-50);  color: var(--amber-600); }
+  .card-icon.blue   { background: var(--blue-50);   color: var(--blue-600); }
+  .card-icon.red    { background: var(--red-50);    color: var(--red-600); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .pill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .pill.success { background: var(--green-100);  color: var(--green-700); }
+  .pill.warning { background: var(--amber-100);  color: var(--amber-600); }
+  .pill.info    { background: var(--blue-100);   color: var(--blue-600); }
+  .pill.danger  { background: var(--red-100);    color: var(--red-600); }
+  .pill.neutral { background: var(--gray-100);   color: var(--gray-600); }
+
+  .card-label {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 500;
+  }
+
+  .card-value {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 2px;
+  }
+
+  /* ─── SECTION PANELS ─────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .panel {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+
+  .panel:last-child { margin-bottom: 0; }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .panel-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+
+  .panel-header svg {
+    width: 15px;
+    height: 15px;
+    color: var(--gray-400);
+  }
+
+  /* ─── PROGRESS ───────────────────────────────────── */
+  .progress-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .progress-item {}
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .progress-meta .p-title {
+    font-size: 13px;
+    color: var(--gray-700);
+    font-weight: 500;
+  }
+
+  .progress-meta .p-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-500);
+  }
+
+  .progress-meta .p-val.done { color: var(--green-600); }
+
+  .progress-track {
+    height: 7px;
+    background: var(--gray-100);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-600), #38c96d);
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── UPLOAD ─────────────────────────────────────── */
+  .upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .upload-item {
+    border: 1.5px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    text-align: center;
+  }
+
+  .upload-item:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+  }
+
+  .upload-item svg { width: 22px; height: 22px; color: var(--gray-400); }
+  .upload-item .u-name { font-size: 12px; font-weight: 600; color: var(--gray-700); }
+  .upload-item .u-hint { font-size: 11px; color: var(--gray-400); }
+
+  .upload-item.done {
+    border-style: solid;
+    border-color: #86efac;
+    background: #f0fdf4;
+  }
+
+  .upload-item.done svg { color: var(--green-600); }
+  .upload-item.done .u-name { color: var(--green-700); }
+  .upload-item.done .u-hint { color: #4ade80; }
+
+  /* Form upload */
+  .upload-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 5px;
+  }
+
+  .form-group input[type="file"] {
+    width: 100%;
+    font-size: 12.5px;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    cursor: pointer;
+  }
+
+  /* ─── BUTTONS ────────────────────────────────────── */
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    border: 1px solid var(--gray-200);
+    background: white;
+    color: var(--gray-700);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+
+  .btn svg { width: 14px; height: 14px; }
+
+  .btn:hover {
+    background: var(--gray-50);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--green-600);
+    color: white;
+    border-color: var(--green-600);
+  }
+
+  .btn-primary:hover {
+    background: var(--green-700);
+  }
+
+  .btn-blue {
+    background: var(--blue-600);
+    color: white;
+    border-color: var(--blue-600);
+  }
+
+  .btn-blue:hover { background: #1a45c0; }
+
+  /* ─── TIMELINE ───────────────────────────────────── */
+  .timeline { display: flex; flex-direction: column; }
+
+  .tl-item {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 18px;
+    position: relative;
+  }
+
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 16px;
+  }
+
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gray-300);
+    border: 2px solid white;
+    outline: 2px solid var(--gray-300);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .tl-dot.done   { background: var(--green-600); outline-color: var(--green-100); }
+  .tl-dot.active { background: var(--amber-600); outline-color: var(--amber-100); }
+
+  .tl-line {
+    flex: 1;
+    width: 1px;
+    background: var(--gray-200);
+    margin: 4px 0 0;
+  }
+
+  .tl-item:last-child .tl-line { display: none; }
+
+  .tl-body {}
+
+  .tl-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-800);
+  }
+
+  .tl-date {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 2px;
+  }
+
+  .tl-urgent {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber-600);
+    background: var(--amber-100);
+    padding: 1px 7px;
+    border-radius: 99px;
+    margin-left: 6px;
+  }
+
+  /* ─── ALERT BANNER ───────────────────────────────── */
+  .alert-banner {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+  .alert-banner svg { width: 16px; height: 16px; color: var(--amber-600); flex-shrink: 0; margin-top: 1px; }
+  .alert-banner p { font-size: 13px; color: #92400e; font-weight: 500; }
+  .alert-banner p span { font-weight: 700; }
+
+  /* ─── MODAL POPUP ─────────────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius-xl);
+    width: 90%;
+    max-width: 440px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transform: translateY(20px);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .modal-overlay.active .modal {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+
+  .modal-close {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover {
+    background: var(--gray-100);
+    color: var(--gray-700);
+  }
+
+  .modal-close svg { width: 16px; height: 16px; }
+
+  .modal-body {
+    padding: 22px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .modal-footer {
+    padding: 16px 22px;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* Upload in modal */
+  .modal-upload-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-upload-item {
+    border: 1.5px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .modal-upload-item:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+  }
+
+  .modal-upload-item.done {
+    border-style: solid;
+    border-color: #86efac;
+    background: #f0fdf4;
+  }
+
+  .modal-upload-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .modal-upload-icon svg { width: 18px; height: 18px; color: var(--gray-400); }
+  .modal-upload-item.done .modal-upload-icon { background: var(--green-100); }
+  .modal-upload-item.done .modal-upload-icon svg { color: var(--green-600); }
+
+  .modal-upload-info {
+    flex: 1;
+  }
+
+  .modal-upload-info .u-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+
+  .modal-upload-info .u-status {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+
+  .modal-upload-item.done .modal-upload-info .u-status { color: var(--green-600); }
+
+  .modal-upload-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+  }
+
+  .modal-upload-item.done .modal-upload-check {
+    opacity: 1;
+  }
+
+  .modal-upload-check svg { width: 12px; height: 12px; color: var(--green-600); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .main { padding: 18px; }
+    .cards { grid-template-columns: 1fr; }
+    .upload-grid { grid-template-columns: 1fr 1fr; }
+    .navbar { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    PPDB Online
+  </div>
+  <div class="nav-right">
+    <div class="nav-user">
+      <div class="nav-avatar">{{ nama[:2]|upper if nama else 'SS' }}</div>
+      Halo, {{ nama }}!
+    </div>
+    <a href="{{ url_for('logout') }}" class="nav-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Menu Utama</div>
+
+    <a href="{{ url_for('dashboard_siswa') }}" class="menu-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+
+    <a href="{{ url_for('ppdb_siswa') }}#formulir" class="menu-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Formulir PPDB
+    </a>
+
+    <a href="{{ url_for('nilai_siswa') }}" class="menu-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Nilai Akademik
+    </a>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="page-header">
+      <h1>Dashboard Pendaftaran</h1>
+      <p>Tahun Ajaran 2025/2026 &middot; Pantau dan lengkapi proses pendaftaranmu</p>
+    </div>
+
+    {% if dokumen < 3 %}
+    <div class="alert-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p><span>Perhatian:</span> Kamu masih perlu mengupload {{ 3 - dokumen }} dokumen lagi sebelum batas waktu.</p>
+    </div>
+    {% endif %}
+
+    <!-- STAT CARDS -->
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon {{ 'green' if status == 'Sudah isi data' else 'amber' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span class="pill {{ 'success' if status == 'Sudah isi data' else 'warning' }}">
+            <span class="pill-dot"></span>
+            {{ 'Lengkap' if status == 'Sudah isi data' else 'Belum' }}
+          </span>
+        </div>
+        <div class="card-label">Status Pendaftaran</div>
+        <div class="card-value">Formulir</div>
+        <div class="card-sub">{{ status }}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon {{ 'green' if dokumen >= 3 else 'amber' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <span class="pill {{ 'success' if dokumen >= 3 else 'warning' }}">
+            <span class="pill-dot"></span>
+            {{ dokumen }}/3
+          </span>
+        </div>
+        <div class="card-label">Dokumen Terupload</div>
+        <div class="card-value">{{ dokumen }} <span style="font-size:15px;color:var(--gray-400);font-weight:500;">/ 3</span></div>
+        {% if dokumen < 3 %}
+        <div class="card-sub">Butuh {{ 3 - dokumen }} dokumen lagi</div>
+        {% else %}
+        <div class="card-sub" style="color:var(--green-600);">Semua dokumen lengkap</div>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon {{ 'green' if status_kelulusan == 'lulus' else ('red' if status_kelulusan == 'tidak_lulus' else 'blue') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              {% if status_kelulusan == 'lulus' %}
+              <polyline points="20 6 9 17 4 12"/>
+              {% elif status_kelulusan == 'tidak_lulus' %}
+              <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+              {% else %}
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              {% endif %}
+            </svg>
+          </div>
+          <span class="pill {{ 'success' if status_kelulusan == 'lulus' else ('danger' if status_kelulusan == 'tidak_lulus' else 'info') }}">
+            <span class="pill-dot"></span>
+            {% if status_kelulusan == 'lulus' %}Lulus
+            {% elif status_kelulusan == 'tidak_lulus' %}Tidak Lulus
+            {% else %}Proses{% endif %}
+          </span>
+        </div>
+        <div class="card-label">Status Kelulusan</div>
+        <div class="card-value">
+          {% if status_kelulusan == 'lulus' %}Lulus
+          {% elif status_kelulusan == 'tidak_lulus' %}Tidak Lulus
+          {% else %}Menunggu{% endif %}
+        </div>
+        <div class="card-sub">
+          {% if not status_kelulusan %}Seleksi dimulai 15 Juli 2025{% else %}Hasil seleksi telah diumumkan{% endif %}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TWO COLUMN SECTION -->
+    <div class="two-col">
+
+      <!-- KOLOM KIRI -->
+      <div>
+
+        <!-- PROGRESS PENDAFTARAN -->
+        <div class="panel">
+          <div class="panel-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h3>Progress Pendaftaran</h3>
+          </div>
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span class="p-title">Isi formulir data diri</span>
+                <span class="p-val {{ 'done' if status == 'Sudah isi data' else '' }}">
+                  {{ 'Selesai' if status == 'Sudah isi data' else 'Belum' }}
+                </span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: {{ '100%' if status == 'Sudah isi data' else '0%' }};"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span class="p-title">Upload berkas dokumen</span>
+                <span class="p-val {{ 'done' if dokumen >= 3 else '' }}">{{ dokumen }} / 3</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: {{ (dokumen / 3 * 100)|int }}%;"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span class="p-title">Verifikasi admin</span>
+                <span class="p-val 
+                  {% if status_verifikasi == 'diterima' %}done{% endif %}
+                ">
+                  {% if status_verifikasi == 'diterima' %}
+                    Disetujui
+                  {% elif status_verifikasi == 'ditolak' %}
+                    Ditolak
+                  {% else %}
+                    Menunggu
+                  {% endif %}
+                </span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="
+                  width: 
+                  {% if status_verifikasi == 'diterima' %}100%
+                  {% elif status_verifikasi == 'ditolak' %}100%
+                  {% else %}50%
+                  {% endif %}
+                ;"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span class="p-title">Pengumuman hasil seleksi</span>
+                <span class="p-val {{ 'done' if status_kelulusan else '' }}">
+                  {{ 'Selesai' if status_kelulusan else 'Menunggu' }}
+                </span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: {{ '100%' if status_kelulusan else '0%' }};"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AKSI CEPAT -->
+        <div class="panel">
+          <div class="panel-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <h3>Aksi Cepat</h3>
+          </div>
+          <div class="actions">
+            <a href="{{ url_for('ppdb_siswa') }}" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              Isi Formulir
+            </a>
+           <button 
+  type="button" 
+  class="btn {{ 'disabled' if dokumen >= 3 else '' }}" 
+  onclick="{{ 'return false;' if dokumen >= 3 else 'openModal()' }}"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="17 8 12 3 7 8"/>
+    <line x1="12" y1="3" x2="12" y2="15"/>
+  </svg>
+  Upload Berkas
+</button>
+            <a href="{{ url_for('nilai_siswa') }}" class="btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Lihat Nilai
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- KOLOM KANAN -->
+      <div>
+
+        <!-- JADWAL SELEKSI -->
+        <div class="panel">
+          <div class="panel-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <h3>Jadwal Seleksi</h3>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot done"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-body">
+                <div class="tl-title">Pembukaan pendaftaran</div>
+                <div class="tl-date">1 Juni 2025</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot active"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-body">
+                <div class="tl-title">
+                  Batas akhir upload berkas
+                  <span class="tl-urgent">5 hari lagi</span>
+                </div>
+                <div class="tl-date">10 Juli 2025</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-body">
+                <div class="tl-title">Seleksi administrasi</div>
+                <div class="tl-date">11 – 14 Juli 2025</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left">
+                <div class="tl-dot"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-body">
+                <div class="tl-title">Pengumuman hasil seleksi</div>
+                <div class="tl-date">15 Juli 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPLOAD BERKAS -->
+        <div class="panel" id="upload">
+          <div class="panel-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <h3>Upload Berkas</h3>
+          </div>
+
+          <!-- Status berkas -->
+          <div class="upload-grid" style="margin-bottom: 16px;">
+            <div class="upload-item {{ 'done' if dokumen >= 1 else '' }}">
+              {% if dokumen >= 1 %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="u-name">Kartu Keluarga</div>
+              <div class="u-hint">Terupload</div>
+              {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div class="u-name">Kartu Keluarga</div>
+              <div class="u-hint">Belum upload</div>
+              {% endif %}
+            </div>
+            <div class="upload-item {{ 'done' if dokumen >= 2 else '' }}">
+              {% if dokumen >= 2 %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="u-name">Akta Kelahiran</div>
+              <div class="u-hint">Terupload</div>
+              {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div class="u-name">Akta Kelahiran</div>
+              <div class="u-hint">Belum upload</div>
+              {% endif %}
+            </div>
+            <div class="upload-item {{ 'done' if dokumen >= 3 else '' }}">
+              {% if dokumen >= 3 %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="u-name">KTP Orang Tua</div>
+              <div class="u-hint">Terupload</div>
+              {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div class="u-name">KTP Orang Tua</div>
+              <div class="u-hint">Belum upload</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Form Upload -->
+          {% if dokumen < 3 %}
+          <form method="POST" action="{{ url_for('upload_dokumen') }}" enctype="multipart/form-data">
+            <div class="upload-form-grid">
+              {% if dokumen < 1 %}
+              <div class="form-group">
+                <label>Kartu Keluarga (KK)</label>
+                <input type="file" name="kk" accept=".pdf,.jpg,.jpeg,.png">
+              </div>
+              {% endif %}
+              {% if dokumen < 2 %}
+              <div class="form-group">
+                <label>Akta Kelahiran</label>
+                <input type="file" name="akta" accept=".pdf,.jpg,.jpeg,.png">
+              </div>
+              {% endif %}
+              {% if dokumen < 3 %}
+              <div class="form-group">
+                <label>KTP Orang Tua</label>
+                <input type="file" name="ktp_ortu" accept=".pdf,.jpg,.jpeg,.png">
+              </div>
+              {% endif %}
+              <div>
+                <button type="submit" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Upload Sekarang
+                </button>
+              </div>
+            </div>
+          </form>
+          {% else %}
+          <div style="text-align: center; padding: 10px 0; font-size: 13px; color: var(--green-600); font-weight: 600;">
+            Semua dokumen sudah terupload
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+<!-- MODAL UPLOAD -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Upload Berkas</h3>
+      <div class="modal-close" onclick="closeModal()">
+        ✕
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <form method="POST" action="{{ url_for('upload_dokumen') }}" enctype="multipart/form-data">
+        
+        {% if dokumen < 1 %}
+        <div class="form-group">
+          <label>Kartu Keluarga</label>
+          <input type="file" name="kk">
+        </div>
+        {% endif %}
+
+        {% if dokumen < 2 %}
+        <div class="form-group">
+          <label>Akta Kelahiran</label>
+          <input type="file" name="akta">
+        </div>
+        {% endif %}
+
+        {% if dokumen < 3 %}
+        <div class="form-group">
+          <label>KTP Orang Tua</label>
+          <input type="file" name="ktp_ortu">
+        </div>
+        {% endif %}
+
+        <br>
+        <button type="submit" class="btn btn-primary">Upload</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.progress-fill').forEach(function (bar) {
+      const target = bar.style.width;
+      bar.style.width = '0%';
+      requestAnimationFrame(function () {
+        setTimeout(function () {
+          bar.style.width = target;
+        }, 100);
+      });
+    });
+  });
+</script>
+<script>
+function openModal() {
+  document.getElementById('uploadModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('uploadModal').classList.remove('active');
+}
+
+// klik luar modal = close
+document.getElementById('uploadModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>

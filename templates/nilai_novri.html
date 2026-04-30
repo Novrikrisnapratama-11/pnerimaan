@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nilai Siswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container_novri">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar_novri">
+        <h2>PPDB</h2>
+        <a href="/dashboard_siswa_novri">Dashboard</a>
+        <a href="/ppdb_siswa_novri">Form PPDB</a>
+        <a href="/nilai_novri" class="active_novri">Nilai</a>
+        <a href="/upload_berkas_novri">Upload Berkas</a>
+        <a href="#">Status</a>
+        <a href="/logout_novri">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content_novri">
+
+        <div class="header_novri">
+            <h3>Nilai Mapel Umum</h3>
+            <p>Semester 1 – 5</p>
+        </div>
+
+        {% if nilai_tersimpan %}
+        <!-- ================= TAMPIL TABEL NILAI ================= -->
+        <div class="card_novri">
+            <table width="100%" border="1" cellpadding="10" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Mapel</th>
+                        <th>Smt 1</th>
+                        <th>Smt 2</th>
+                        <th>Smt 3</th>
+                        <th>Smt 4</th>
+                        <th>Smt 5</th>
+                        <th>Rata-rata</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mapel, nilai in nilai_tersimpan.items() %}
+                    <tr>
+                        <td>{{ mapel }}</td>
+                        <td>{{ nilai.semester_1_novri }}</td>
+                        <td>{{ nilai.semester_2_novri }}</td>
+                        <td>{{  nilai.semester_3_novri }}</td>
+                        <td>{{ nilai.semester_4_novri }}</td>
+                        <td>{{ nilai.semester_5_novri}}</td>
+                        <td><b>{{ nilai.rata_rata_novri}}</b></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card_novri">
+            <a href="/nilai_novri?edit=1"
+               style="display:block;text-align:center;
+                      padding:12px;
+                      background:#f59e0b;
+                      color:white;
+                      border-radius:8px;
+                      font-weight:bold;
+                      text-decoration:none;">
+                Perbarui Nilai
+            </a>
+        </div>
+
+        {% else %}
+        <!-- ================= FORM INPUT NILAI ================= -->
+        <form method="POST">
+
+            {% for mapel in mapel_umum_novri %}
+            <div class="card_novri" style="margin-bottom:20px;">
+                <h4>{{ mapel }}</h4>
+
+                <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px;">
+                    {% for smt in range(1,6) %}
+                    <input type="number"
+                           name="{{ mapel }}_s{{ smt }}"
+                           placeholder="Smt {{ smt }}"
+                           min="0" max="100"
+                           required>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="card_novri">
+                <button type="submit"
+                        style="width:100%;
+                               padding:12px;
+                               background:#2563eb;
+                               color:white;
+                               border:none;
+                               border-radius:8px;
+                               font-weight:bold;
+                               cursor:pointer;">
+                    Simpan Nilai
+                </button>
+            </div>
+
+        </form>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

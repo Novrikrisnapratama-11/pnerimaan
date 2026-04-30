@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulir PPDB - PPDB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Nunito', sans-serif;
+  margin:0;
+  background:#f4f6f9;
+}
+
+/* NAVBAR */
+.navbar {
+  background:#28a745;
+  color:white;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+}
+
+/* LAYOUT */
+.layout {
+  display:grid;
+  grid-template-columns:220px 1fr;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background:white;
+  height:100vh;
+  padding:10px;
+}
+
+.sidebar a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.menu {
+  padding:12px;
+  cursor:pointer;
+  border-radius:6px;
+  font-weight:700;
+}
+
+.menu:hover { background:#e8f5e8; }
+.menu.active { background:#28a745; color:white; }
+
+/* MAIN */
+.main {
+  padding:20px;
+  max-width:900px;
+}
+
+/* FORM */
+.form-card {
+  background:white;
+  border-radius:16px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.1);
+  padding:40px;
+  margin-bottom:30px;
+}
+
+.form-title {
+  text-align:center;
+  color:#333;
+  margin-bottom:30px;
+  font-size:28px;
+  font-weight:900;
+}
+
+.form-group {
+  margin-bottom:25px;
+}
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.form-label {
+  display:block;
+  margin-bottom:8px;
+  font-weight:700;
+  color:#555;
+  font-size:14px;
+}
+
+.form-input, .form-select, .form-textarea {
+  width:100%;
+  padding:14px 16px;
+  border:2px solid #e9ecef;
+  border-radius:10px;
+  font-size:16px;
+  transition:all 0.2s;
+  font-family:inherit;
+  box-sizing:border-box;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline:none;
+  border-color:#28a745;
+  box-shadow:0 0 0 3px rgba(40,167,69,0.1);
+}
+
+.form-textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.radio-group {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.radio-option {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+
+.radio-option input[type="radio"] {
+  width:18px;
+  height:18px;
+  accent-color:#28a745;
+}
+
+.btn {
+  background:#28a745;
+  color:white;
+  border:none;
+  padding:16px 40px;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s;
+  width:100%;
+}
+
+.btn:hover {
+  background:#218838;
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(40,167,69,0.3);
+}
+
+.form-section {
+  background:#f8f9fa;
+  border-left:4px solid #28a745;
+  padding:20px;
+  margin-bottom:25px;
+  border-radius:0 8px 8px 0;
+}
+
+.form-section h4 {
+  margin:0 0 15px 0;
+  color:#28a745;
+  font-size:18px;
+}
+
+@media (max-width:768px) {
+  .layout { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+  .form-card { padding:25px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div>📝 FORMULIR PPDB</div>
+  <div>{{ nama }} | <a href="{{ url_for('logout') }}" style="color:white;">Logout</a></div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="{{ url_for('dashboard_siswa') }}">
+      <div class="menu">🏠 Dashboard</div>
+    </a>
+
+    <div class="menu active">📝 Formulir PPDB</div>
+
+    <a href="{{url_for('nilai_siswa')}}"><div class="menu">📊 Nilai</div></a>
+
+    <div class="menu" style="opacity:0.5; cursor:not-allowed;">
+      📎 Upload Berkas (Segera)
+    </div>
+
+    <div class="menu" style="opacity:0.5; cursor:not-allowed;">
+      ✅ Status (Segera)
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="form-card">
+      
+      <h1 class="form-title">📋 Formulir Pendaftaran PPDB</h1>
+      <p style="text-align:center; color:#666; margin-bottom:40px;">
+        Lengkapi data dengan benar dan teliti
+      </p>
+<form method="POST">
+
+<!-- ================= DATA PRIBADI ================= -->
+<div class="form-section">
+  <h4>👤 Data Pribadi</h4>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">NISN *</label>
+      <input type="text" name="nisn" class="form-input" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nama Lengkap *</label>
+      <input type="text" name="nama" class="form-input" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Tempat Lahir *</label>
+      <input type="text" name="tempat_lahir" class="form-input" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tanggal Lahir *</label>
+      <input type="date" name="tanggal_lahir" class="form-input" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Jenis Kelamin *</label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="jenis_kelamin" value="L" required> Laki-laki
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="jenis_kelamin" value="P" required> Perempuan
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">No. HP *</label>
+      <input type="tel" name="no_hp" class="form-input" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Alamat *</label>
+    <textarea name="alamat" class="form-textarea" required></textarea>
+  </div>
+</div>
+
+<!-- ================= DATA SEKOLAH ================= -->
+<div class="form-section">
+  <h4>🏫 Data Sekolah</h4>
+
+  <div class="form-group">
+    <label class="form-label">Asal Sekolah *</label>
+    <input type="text" name="asal_sekolah" class="form-input" required>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Pilih Jurusan *</label>
+    <select name="id_jurusan" class="form-select" required>
+      <option value="">-- Pilih Jurusan --</option>
+
+      <!-- DINAMIS DARI DATABASE -->
+      {% for j in jurusan %}
+      <option value="{{ j.id_jurusan }}">{{ j.nama_jurusan }} - Kouta {{j.kuota}} org</option>
+      {% endfor %}
+
+    </select>
+  </div>
+</div>
+
+<!-- ================= DATA ORANG TUA ================= -->
+<div class="form-section">
+  <h4>👨‍👩‍👧 Data Orang Tua</h4>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Nama Ayah *</label>
+      <input type="text" name="nama_ayah" class="form-input" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nama Ibu *</label>
+      <input type="text" name="nama_ibu" class="form-input" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Pekerjaan Ayah *</label>
+      <input type="text" name="pekerjaan_ayah" class="form-input" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Pekerjaan Ibu *</label>
+      <input type="text" name="pekerjaan_ibu" class="form-input" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">No HP Orang Tua *</label>
+    <input type="text" name="no_hp_ortu" class="form-input" required>
+  </div>
+</div>
+
+<button type="submit" class="btn">💾 Simpan Data</button>
+
+</form>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

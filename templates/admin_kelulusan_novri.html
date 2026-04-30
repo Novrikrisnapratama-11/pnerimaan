@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Kelulusan PPDB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Nunito', sans-serif;
+  margin:0;
+  background:#f4f6f9;
+}
+
+/* NAVBAR */
+.navbar {
+  background:#1a73e8;
+  color:white;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+}
+
+/* LAYOUT */
+.layout {
+  display:grid;
+  grid-template-columns:220px 1fr;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background:white;
+  height:100vh;
+  padding:10px;
+}
+
+.menu {
+  padding:12px;
+  cursor:pointer;
+  border-radius:6px;
+  font-weight:700;
+}
+
+.menu:hover { background:#e8f0fe; }
+.menu.active { background:#1a73e8; color:white; }
+
+/* MAIN */
+.main {
+  padding:20px;
+}
+
+/* CARDS */
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  margin:0;
+  font-size:32px;
+}
+
+.card span {
+  font-size:13px;
+  color:gray;
+}
+
+/* TABLE */
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  background:white;
+}
+
+th, td {
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+
+th {
+  background:#1a73e8;
+  color:white;
+}
+
+.status-lulus { color:green; font-weight:bold; }
+.status-gagal { color:red; font-weight:bold; }
+
+/* BUTTON */
+.btn-kelulusan {
+  padding:6px 12px;
+  background:#1a73e8;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+  text-decoration:none;
+}
+
+.btn-tidak {
+  padding:6px 12px;
+  background:#f44336;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+  text-decoration:none;
+}
+
+.empty {
+  text-align:center;
+  padding:40px;
+  color:gray;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div>🎓 DATA KELULUSAN PPDB</div>
+  <div>{{ session['nama'] }} | <a href="{{ url_for('logout') }}" style="color:white;">Logout</a></div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="{{ url_for('dashboard_admin') }}" style="text-decoration:none; color:inherit;"><div class="menu">🏠 Dashboard</div></a>
+    <a href="{{ url_for('data_siswa') }}" style="text-decoration:none; color:inherit;"><div class="menu">👤 Calon Siswa</div></a>
+    <a href="{{ url_for('admin_verifikasi') }}" style="text-decoration:none; color:inherit;"><div class="menu">📄 Verifikasi</div></a>
+    <a href="{{ url_for('admin_data_kelulusan') }}" style="text-decoration:none; color:inherit;"><div class="menu active">🎓 Kelulusan</div></a>
+    <a href="{{ url_for('admin_nilai_siswa') }}" style="text-decoration:none; color:inherit;"><div class="menu">📊 Nilai</div></a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <h2>📊 Statistik Kelulusan</h2>
+
+    <!-- CARDS -->
+    <div class="cards">
+      <div class="card">
+        <h2>{{ data|length }}</h2>
+        <span>Total Siswa</span>
+      </div>
+      <div class="card">
+        <h2>{{ data|selectattr('status', 'equalto', 'lulus')|list|length }}</h2>
+        <span>Lulus</span>
+      </div>
+      <div class="card">
+        <h2>{{ data|selectattr('status', 'equalto', 'tidak_lulus')|list|length }}</h2>
+        <span>Tidak Lulus</span>
+      </div>
+    </div>
+    <h2>✅ Calon Siswa (Sudah Diverifikasi)</h2>
+
+{% if calon_lulus %}
+<table>
+  <tr>
+    <th>No</th>
+    <th>Nama</th>
+    <th>Nilai Rata-rata</th>
+  </tr>
+
+  {% for s in calon_lulus %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ s.nama }}</td>
+    <td>{{ s.rata_rata or '-' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br>
+
+{% if calon_lulus and not data %}
+<form action="{{ url_for('proses_kelulusan') }}" method="POST">
+  <button onclick="return confirm('Proses kelulusan sekarang?')" class="btn-kelulusan">
+    ⚙️ Proses Kelulusan
+  </button>
+</form>
+{% endif %}
+{% else %}
+<div class="empty">
+  📭 Tidak ada siswa yang sudah diverifikasi
+</div>
+{% endif %}
+    <h2>📋 Data Kelulusan Siswa</h2>
+
+    {% if data %}
+    <table>
+      <tr>
+        <th>No</th>
+        <th>Nama Siswa</th>
+        <th>Nilai Akhir</th>
+        <th>Status Kelulusan</th>
+      </tr>
+      {% for d in data %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ d.nama }}</td>
+        <td>{{ d.nilai_akhir }}</td>
+        <td class="{% if d.status == 'lulus' %}status-lulus{% else %}status-gagal{% endif %}">
+          {{ d.status|upper }}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <div class="empty">
+      📭 Belum ada data kelulusan
+    </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+</body>
+</html>
